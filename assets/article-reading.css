@@ -189,3 +189,16 @@ body.article-page { padding-block-end: calc(4.25rem + env(safe-area-inset-bottom
 .article-content .scripture-block .scripture-verse-number {
     color: var(--reading-lavender);
 }
+
+/* Parent-bullet rule: emphasize the lead line, not the nested explanation.
+   Existing strong/b tags (including defined terms) remain untouched. */
+.article-content.article-content li:has(> ul, > ol),
+.article-content.article-content li:has(> ul, > ol) > :is(p, strong, b, em),
+.article-content.article-content li:has(> ul, > ol) > p :is(strong, b, em) {
+    color: #fff;
+    font-weight: 700;
+}
+.article-content.article-content li > :is(ul, ol) {
+    color: var(--reading-text);
+    font-weight: 400;
+}
